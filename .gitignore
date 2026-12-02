@@ -1,0 +1,20 @@
+# Build artifacts (source-only repo; never commit compiled binaries)
+gtactl/target/
+gtactl/win/dismiss.exe
+*.exe
+*.dll
+*.dylib
+*.so
+*.app/
+**/__pycache__/
+*.pyc
+.DS_Store
+
+# Local logs, captures & benchmark run outputs (keep all runtime data outside git)
+logs/
+bench/runs/
+bench/quick/
+bench/results.jsonl
+bench/sweep.log
+bench/REPORT.md
+

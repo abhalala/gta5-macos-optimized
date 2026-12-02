@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  policy-and-tests:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Clean-room & source-only policy check
+        run: python3 scripts/check_policy.py
+
+      - name: Offline benchmark harness unit tests
+        working-directory: bench
+        run: python3 -m unittest discover -s tests
+
+      - name: Check gtactl (Rust)
+        working-directory: gtactl
+        run: cargo check
